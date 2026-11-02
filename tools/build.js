@@ -18,7 +18,8 @@ const legalUrl = (page, l) => `/${page}` + (l === 'es' ? '' : `?lang=${l}`);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = s => esc(s).replace(/"/g, '&quot;');
 const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-const euro = (n, l) => (l === 'en' ? '€' + n : n + ' €');
+const num = (n, l) => (n % 1 ? n.toFixed(2) : String(n)).replace('.', l === 'en' ? '.' : ',');
+const euro = (n, l) => (l === 'en' ? '€' + num(n, l) : num(n, l) + ' €');
 const promoOn = Date.now() < Date.parse(PROMO.ends);
 const price = (i, l) => (i.ask ? T[l].ask : (i.from ? T[l].from + ' ' : '') + euro(i.p, l));
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -62,7 +63,7 @@ function salon(l) {
         '@type': 'OfferCatalog',
         name: c.h[l],
         itemListElement: (promoOn && c.id === PROMO.cat ? [PROMO, ...c.items] : c.items).filter(i => !i.ask)
-          .flatMap(i => (i.pack ? [i, { ...i, n: { [l]: `${i.n[l]} (${T[l].four})` }, p: i.pack }] : [i]))
+          .flatMap(i => (i.pack ? [i, { ...i, n: { [l]: `${i.n[l]} (${i.o4 ? i.o4[l] : T[l].four})` }, p: i.pack }] : [i]))
           .map(i => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: i.n[l] },
@@ -107,8 +108,8 @@ function head(l) {
 // Single session or pack of 4, chosen inside the same card
 const opts = (i, l) => `
             <div class="item__opts" role="group" aria-label="${attr(i.n[l])}">` +
-  `<button type="button" class="item__opt" data-id="${i.id}" data-opt="1" aria-pressed="true">${esc(T[l].one)} · ${esc(euro(i.p, l))}</button>` +
-  `<button type="button" class="item__opt" data-id="${i.id}" data-opt="4" aria-pressed="false">${esc(T[l].four)} · ${esc(euro(i.pack, l))}</button></div>`;
+  `<button type="button" class="item__opt" data-id="${i.id}" data-opt="1" aria-pressed="true">${esc(i.o1 ? i.o1[l] : T[l].one)} · ${esc(euro(i.p, l))}</button>` +
+  `<button type="button" class="item__opt" data-id="${i.id}" data-opt="4" aria-pressed="false">${esc(i.o4 ? i.o4[l] : T[l].four)} · ${esc(euro(i.pack, l))}</button></div>`;
 
 // The menu with the running offer added at the top of its category
 const menu = () => MENU.map(c => (promoOn && c.id === PROMO.cat ? { ...c, items: [PROMO, ...c.items] } : c));

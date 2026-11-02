@@ -143,6 +143,23 @@ const NUDE = (() => {
         { id: 'vacum', pack: 196, p: 70,
           n: { es: 'Vacumterapia con radiofrecuencia', ca: 'Vacumteràpia amb radiofreqüència', en: 'Vacuum therapy with radiofrequency' } },
       ] },
+    { id: 'unas',
+      n: { es: 'Uñas', ca: 'Ungles', en: 'Nails' },
+      h: { es: 'Manicura y pedicura en el Eixample', ca: 'Manicura i pedicura a l’Eixample', en: 'Manicure and pedicure in Eixample' },
+      intro: { es: 'Semipermanente, kapping, soft gel y acrílico en manos; semipermanente en pies.',
+               ca: 'Semipermanent, kapping, soft gel i acrílic a les mans; semipermanent als peus.',
+               en: 'Gel polish, kapping, soft gel and acrylic for hands; gel polish for feet.' },
+      items: [
+        { id: 'semi', p: 20, pack: 24.9,
+          o1: { es: 'Color liso', ca: 'Color llis', en: 'Plain colour' }, o4: { es: 'Francesa', ca: 'Francesa', en: 'French' },
+          n: { es: 'Manicura semipermanente', ca: 'Manicura semipermanent', en: 'Gel polish manicure' } },
+        { id: 'kapping', p: 26.9, n: { es: 'Kapping nivelación + esmaltado semipermanente', ca: 'Kapping anivellació + esmaltat semipermanent', en: 'Kapping levelling + gel polish' } },
+        { id: 'softgel', p: 38.9, n: { es: 'Soft gel (primera puesta)', ca: 'Soft gel (primera posada)', en: 'Soft gel (first set)' } },
+        { id: 'softgel-relleno', p: 30.9, n: { es: 'Relleno soft gel', ca: 'Reompliment soft gel', en: 'Soft gel infill' } },
+        { id: 'softgel-retirar', p: 21, n: { es: 'Retirar soft gel', ca: 'Retirar soft gel', en: 'Soft gel removal' } },
+        { id: 'acrilico', p: 40, n: { es: 'Acrílico uñas nuevas', ca: 'Acrílic ungles noves', en: 'New acrylic nails' } },
+        { id: 'pies-semi', p: 20, n: { es: 'Belleza de pies: esmaltado semipermanente color liso', ca: 'Bellesa de peus: esmaltat semipermanent color llis', en: 'Feet: plain gel polish' } },
+      ] },
   ];
 
   /* ------------------------------------------------------------------ */

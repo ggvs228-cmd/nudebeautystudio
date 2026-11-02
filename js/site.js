@@ -11,10 +11,11 @@
   const allItems = new Map([NUDE.PROMO, ...MENU.flatMap(c => c.items)].map(i => [i.id, i]));
 
   const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-  const euro = n => lang === 'en' ? '€' + n : n + ' €';
+  const num = n => (n % 1 ? n.toFixed(2) : String(n)).replace('.', lang === 'en' ? '.' : ',');
+  const euro = n => lang === 'en' ? '€' + num(n) : num(n) + ' €';
   const price = i => i.ask ? L.ask : (i.from ? L.from + ' ' : '') + euro(i.p);
   const cost = i => four.has(i.id) ? i.pack : (i.p || 0);
-  const label = i => four.has(i.id) ? `${i.n[lang]} · ${L.four} (${euro(i.pack)})` : `${i.n[lang]} (${price(i)})`;
+  const label = i => four.has(i.id) ? `${i.n[lang]} · ${i.o4 ? i.o4[lang] : L.four} (${euro(i.pack)})` : `${i.n[lang]} (${price(i)})`;
 
   function madridNow() {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
