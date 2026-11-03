@@ -40,7 +40,7 @@ const NUDE = (() => {
   ------------------------------------------------------------------ */
   const PROMO = { id: 'pack-glow', cat: 'faciales', p: 76, was: 95, off: 20,
     ends: '2026-11-30T23:59:59+01:00',
-    n: { es: 'Pack Glow up ✨', ca: 'Pack Glow up ✨', en: 'Glow up pack ✨' },
+    n: { es: 'Pack Glow up', ca: 'Pack Glow up', en: 'Glow up pack' },
     d: { es: 'Limpieza facial profunda + uñas kapping gel.',
          ca: 'Neteja facial profunda + ungles kapping gel.',
          en: 'Deep facial cleanse + kapping gel nails.' } };
