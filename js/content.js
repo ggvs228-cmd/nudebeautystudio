@@ -38,12 +38,12 @@ const NUDE = (() => {
      Limited offer. Shown (card under the hero + first item in its category) until `ends`,
      then it hides itself. was = regular price, p = offer price.
   ------------------------------------------------------------------ */
-  const PROMO = { id: 'pack-mirada', cat: 'mirada', p: 48, was: 60, off: 20,
-    ends: '2026-10-31T23:59:59+01:00',
-    n: { es: 'Pack mirada perfecta', ca: 'Pack mirada perfecta', en: 'Perfect look pack' },
-    d: { es: 'Lifting de pestañas + tinte + nutrición + diseño y perfilado de cejas con hilo.',
-         ca: 'Lifting de pestanyes + tint + nutrició + disseny i perfilat de celles amb fil.',
-         en: 'Lash lift + tint + nourishing treatment + brow design and threading.' } };
+  const PROMO = { id: 'pack-glow', cat: 'faciales', p: 76, was: 95, off: 20,
+    ends: '2026-11-30T23:59:59+01:00',
+    n: { es: 'Pack Glow up ✨', ca: 'Pack Glow up ✨', en: 'Glow up pack ✨' },
+    d: { es: 'Limpieza facial profunda + uñas kapping gel.',
+         ca: 'Neteja facial profunda + ungles kapping gel.',
+         en: 'Deep facial cleanse + kapping gel nails.' } };
 
   const MENU = [
     { id: 'faciales',
@@ -154,6 +154,7 @@ const NUDE = (() => {
           o1: { es: 'Color liso', ca: 'Color llis', en: 'Plain colour' }, o4: { es: 'Francesa', ca: 'Francesa', en: 'French' },
           n: { es: 'Manicura semipermanente', ca: 'Manicura semipermanent', en: 'Gel polish manicure' } },
         { id: 'kapping', p: 26.9, n: { es: 'Kapping nivelación + esmaltado semipermanente', ca: 'Kapping anivellació + esmaltat semipermanent', en: 'Kapping levelling + gel polish' } },
+        { id: 'kapping-gel', p: 35, n: { es: 'Uñas kapping gel', ca: 'Ungles kapping gel', en: 'Kapping gel nails' } },
         { id: 'softgel', p: 38.9, n: { es: 'Soft gel (primera puesta)', ca: 'Soft gel (primera posada)', en: 'Soft gel (first set)' } },
         { id: 'softgel-relleno', p: 30.9, n: { es: 'Relleno soft gel', ca: 'Reompliment soft gel', en: 'Soft gel infill' } },
         { id: 'softgel-retirar', p: 21, n: { es: 'Retirar soft gel', ca: 'Retirar soft gel', en: 'Soft gel removal' } },
@@ -165,7 +166,7 @@ const NUDE = (() => {
   /* ------------------------------------------------------------------ */
   const T = {
     es: {
-      'promo.kicker': 'Oferta hasta el 31 de octubre', 'promo.ends': 'Termina en', 'promo.cta': 'Reservar el pack', 'promo.units': ['días', 'horas', 'min', 'seg'], 'promo.wa': 'Hola, quiero reservar el Pack mirada perfecta (48 €).', 'promo.tag': 'Oferta',
+      'promo.kicker': 'Oferta hasta el 30 de noviembre', 'promo.ends': 'Termina en', 'promo.cta': 'Reservar el pack', 'promo.units': ['días', 'horas', 'min', 'seg'], 'promo.wa': 'Hola, os escribo desde la web. Quiero reservar el Pack Glow up (76 €).', 'promo.tag': 'Oferta',
       'nav.services': 'Servicios', 'nav.studio': 'El estudio', 'nav.reviews': 'Reseñas', 'nav.visit': 'Cómo llegar',
       'rev.score': '5,0', 'faq.kicker': 'Preguntas frecuentes', 'faq.title': 'Antes de venir.', 'nav.label': 'Principal', 'tabs.label': 'Categorías', 'close': 'Cerrar',
       'hero.kicker': 'Eixample · Barcelona',
@@ -207,7 +208,7 @@ const NUDE = (() => {
       waList: 'Hola, os escribo desde la web. Me gustaría reservar en Nude Beauty Studio:', waEnd: '¿Qué disponibilidad tenéis?',
     },
     ca: {
-      'promo.kicker': 'Oferta fins al 31 d’octubre', 'promo.ends': 'S’acaba en', 'promo.cta': 'Reservar el pack', 'promo.units': ['dies', 'hores', 'min', 'seg'], 'promo.wa': 'Hola, vull reservar el Pack mirada perfecta (48 €).', 'promo.tag': 'Oferta',
+      'promo.kicker': 'Oferta fins al 30 de novembre', 'promo.ends': 'S’acaba en', 'promo.cta': 'Reservar el pack', 'promo.units': ['dies', 'hores', 'min', 'seg'], 'promo.wa': 'Hola, us escric des de la web. Vull reservar el Pack Glow up (76 €).', 'promo.tag': 'Oferta',
       'nav.services': 'Serveis', 'nav.studio': 'L\'estudi', 'nav.reviews': 'Ressenyes', 'nav.visit': 'Com arribar',
       'rev.score': '5,0', 'faq.kicker': 'Preguntes freqüents', 'faq.title': 'Abans de venir.', 'nav.label': 'Principal', 'tabs.label': 'Categories', 'close': 'Tancar',
       'hero.kicker': 'Eixample · Barcelona',
@@ -249,7 +250,7 @@ const NUDE = (() => {
       waList: 'Hola, us escric des de la web. M\'agradaria reservar a Nude Beauty Studio:', waEnd: 'Quina disponibilitat teniu?',
     },
     en: {
-      'promo.kicker': 'Offer until 31 October', 'promo.ends': 'Ends in', 'promo.cta': 'Book the pack', 'promo.units': ['days', 'hrs', 'min', 'sec'], 'promo.wa': 'Hi, I’d like to book the Perfect look pack (€48).', 'promo.tag': 'Offer',
+      'promo.kicker': 'Offer until 30 November', 'promo.ends': 'Ends in', 'promo.cta': 'Book the pack', 'promo.units': ['days', 'hrs', 'min', 'sec'], 'promo.wa': 'Hi, I’m writing from your website. I’d like to book the Glow up pack (€76).', 'promo.tag': 'Offer',
       'nav.services': 'Services', 'nav.studio': 'The studio', 'nav.reviews': 'Reviews', 'nav.visit': 'Find us',
       'rev.score': '5.0', 'faq.kicker': 'Questions', 'faq.title': 'Before you come.', 'nav.label': 'Main', 'tabs.label': 'Categories', 'close': 'Close',
       'hero.kicker': 'Eixample · Barcelona',
