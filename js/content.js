@@ -150,16 +150,14 @@ const NUDE = (() => {
                ca: 'Semipermanent, kapping, soft gel i acrílic a les mans; semipermanent als peus.',
                en: 'Gel polish, kapping, soft gel and acrylic for hands; gel polish for feet.' },
       items: [
-        { id: 'semi', p: 20, pack: 24.9,
-          o1: { es: 'Color liso', ca: 'Color llis', en: 'Plain colour' }, o4: { es: 'Francesa', ca: 'Francesa', en: 'French' },
-          n: { es: 'Manicura semipermanente', ca: 'Manicura semipermanent', en: 'Gel polish manicure' } },
-        { id: 'kapping', p: 26.9, n: { es: 'Kapping nivelación + esmaltado semipermanente', ca: 'Kapping anivellació + esmaltat semipermanent', en: 'Kapping levelling + gel polish' } },
-        { id: 'kapping-gel', p: 35, n: { es: 'Uñas kapping gel', ca: 'Ungles kapping gel', en: 'Kapping gel nails' } },
-        { id: 'softgel', p: 38.9, n: { es: 'Soft gel (primera puesta)', ca: 'Soft gel (primera posada)', en: 'Soft gel (first set)' } },
+        { id: 'semi', p: 28, from: true, n: { es: 'Semipermanente', ca: 'Semipermanent', en: 'Gel polish' } },
+        { id: 'kapping', p: 35, from: true, n: { es: 'Kapping', ca: 'Kapping', en: 'Kapping' } },
+        { id: 'softgel', p: 45, n: { es: 'Extensión soft gel', ca: 'Extensió soft gel', en: 'Soft gel extensions' } },
         { id: 'softgel-relleno', p: 30.9, n: { es: 'Relleno soft gel', ca: 'Reompliment soft gel', en: 'Soft gel infill' } },
-        { id: 'softgel-retirar', p: 21, n: { es: 'Retirar soft gel', ca: 'Retirar soft gel', en: 'Soft gel removal' } },
+        { id: 'softgel-retirar', p: 30, n: { es: 'Retiro de extensión', ca: 'Retirada d’extensió', en: 'Extension removal' } },
+        { id: 'retiro-otro', p: 5, n: { es: 'Retiro de otro salón', ca: 'Retirada d’un altre saló', en: 'Removal of work from another salon' } },
         { id: 'acrilico', p: 40, n: { es: 'Acrílico uñas nuevas', ca: 'Acrílic ungles noves', en: 'New acrylic nails' } },
-        { id: 'pies-semi', p: 20, n: { es: 'Belleza de pies: esmaltado semipermanente color liso', ca: 'Bellesa de peus: esmaltat semipermanent color llis', en: 'Feet: plain gel polish' } },
+        { id: 'pies-semi', p: 27, n: { es: 'Belleza de pies', ca: 'Bellesa de peus', en: 'Pedicure' } },
       ] },
   ];
 
