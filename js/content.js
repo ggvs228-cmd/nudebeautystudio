@@ -103,7 +103,7 @@ const NUDE = (() => {
           n: { es: 'Laminado + perfilado + henna', ca: 'Laminat + perfilat + henna', en: 'Brow lamination + shaping + henna' } },
         { id: 'lifting-laminado-perfilado', p: 80,
           n: { es: 'Lifting + laminado + perfilado', ca: 'Lifting + laminat + perfilat', en: 'Lash lift + brow lamination + shaping' } },
-        { id: 'lifting-laminado-perfilado-hidralips', p: 100,
+        { id: 'lifting-laminado-perfilado-hidralips', p: 108,
           n: { es: 'Lifting + laminado + perfilado + Hidralips', ca: 'Lifting + laminat + perfilat + Hidralips', en: 'Lash lift + brow lamination + shaping + Hidralips' } },
       ] },
     { id: 'fullface',
@@ -115,7 +115,7 @@ const NUDE = (() => {
       items: [
         { id: 'ff-perfilado', p: 67,
           n: { es: 'Limpieza + perfilado de cejas', ca: 'Neteja + perfilat de celles', en: 'Facial + brow shaping' } },
-        { id: 'ff-dermaplaning-perfilado', p: 81,
+        { id: 'ff-dermaplaning-perfilado', p: 87,
           n: { es: 'Limpieza + dermaplaning + perfilado de cejas', ca: 'Neteja + dermaplaning + perfilat de celles', en: 'Facial + dermaplaning + brow shaping' } },
         { id: 'ff-lifting-perfilado', p: 103,
           n: { es: 'Limpieza facial + lifting de pestañas + perfilado', ca: 'Neteja facial + lifting de pestanyes + perfilat', en: 'Facial + lash lift + brow shaping' } },
