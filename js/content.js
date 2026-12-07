@@ -59,7 +59,7 @@ const NUDE = (() => {
         { id: 'limpieza-dermaplaning', p: 75,
           n: { es: 'Limpieza facial profunda + dermaplaning', ca: 'Neteja facial profunda + dermaplaning', en: 'Deep facial cleanse + dermaplaning' },
           d: { es: 'Protocolo completo de limpieza con dermaplaning.', ca: 'Protocol complet de neteja amb dermaplaning.', en: 'Full cleansing protocol with dermaplaning.' } },
-        { id: 'limpieza-peeling', p: 75,
+        { id: 'limpieza-peeling', p: 70,
           n: { es: 'Limpieza facial profunda + peeling', ca: 'Neteja facial profunda + peeling', en: 'Deep facial cleanse + peel' },
           d: { es: 'Protocolo completo de limpieza con peeling.', ca: 'Protocol complet de neteja amb peeling.', en: 'Full cleansing protocol with a peel.' } },
         { id: 'limpieza-dermapen', p: 90,
