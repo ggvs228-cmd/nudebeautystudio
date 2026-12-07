@@ -99,6 +99,15 @@ function head(l) {
     `<meta property="og:description" content="${attr(SEO[l].desc)}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:locale" content="${{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }[l]}">`,
+    ...LANGS.filter(x => x !== l).map(x => `<meta property="og:locale:alternate" content="${{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }[x]}">`),
+    `<meta property="og:image" content="${ORIGIN}/img/og.jpg">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${attr(T[l]['og.alt'])}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${attr(SEO[l].title)}">`,
+    `<meta name="twitter:description" content="${attr(SEO[l].desc)}">`,
+    `<meta name="twitter:image" content="${ORIGIN}/img/og.jpg">`,
     ld(salon(l)),
     l === 'es' ? ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Nude Beauty Studio', alternateName: 'Nude Beauty BCN', url: ORIGIN + '/' }) : '',
     answered.length ? ld(faq) : '',
@@ -126,7 +135,7 @@ const promoCard = l => !promoOn ? '' : `
       <p class="promo__label">${esc(T[l]['promo.ends'])}</p>
       <div class="promo__timer" role="timer">${T[l]['promo.units'].map((u, k) =>
         `<span><b data-u="${k}">00</b><small>${esc(u)}</small></span>`).join('')}</div>
-      <a class="btn btn--wa promo__cta" href="https://wa.me/34675161314?text=${encodeURIComponent(T[l]['promo.wa'])}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span>${esc(T[l]['promo.cta'])}</span></a>
+      <a class="btn btn--wa promo__cta" data-track="whatsapp_click" href="https://wa.me/34675161314?text=${encodeURIComponent(T[l]['promo.wa'])}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span>${esc(T[l]['promo.cta'])}</span></a>
     </div>
   </section>
 `;

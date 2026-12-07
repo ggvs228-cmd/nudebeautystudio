@@ -5,6 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{head}}
+<!-- Google Analytics 4 (off). To switch on: replace G-XXXXXXX with the real ID, remove these comment markers,
+     move the inline part into a file under /js/ (the security policy in _headers blocks inline scripts), allow
+     https://www.googletagmanager.com in script-src and https://*.google-analytics.com in connect-src and img-src,
+     and add a cookie notice and update the privacy policy, which today says the site uses no cookies.
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+-->
 <meta name="theme-color" content="#A99685">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -60,9 +67,10 @@
     <p class="hero__sub" data-i18n="hero.sub"></p>
     <p class="badge" data-i18n="cta.appt"></p>
     <div class="hero__cta">
-      <a class="btn btn--wa js-wa" href="https://wa.me/34675161314" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--wa js-wa" href="https://wa.me/34675161314" data-track="whatsapp_click" target="_blank" rel="noopener noreferrer">
         <svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i18n="cta.book"></span>
       </a>
+      <a class="btn btn--ghost" href="https://booksy.com/es-es/160030_nude-beauty-studio_cuidado-de-la-piel_48863_barcelona" target="_blank" rel="noopener" data-track="booking_click" data-i18n="cta.online"></a>
       <a class="btn btn--ghost" href="#servicios" data-i18n="cta.menu"></a>
     </div>
     <p class="hero__meta">
@@ -132,16 +140,12 @@
     <div class="visit__info">
       <p class="eyebrow" data-i18n="visit.kicker"></p>
       <h2 data-i18n="visit.title"></h2>
-      <address>
-        Carrer de la Diputació, 238<br>
-        <span data-i18n="visit.floor"></span><br>
-        08007 Barcelona
-      </address>
+      <address>Carrer de la Diputació, 238, 5º 6ª, 08007 Barcelona</address>
       <p class="visit__tip" data-i18n="visit.tip"></p>
       <div class="visit__links">
         <a class="btn btn--line" href="https://maps.app.goo.gl/gT3hE2o65boG1eyQA" target="_blank" rel="noopener noreferrer" data-i18n="visit.route"></a>
-        <a class="btn btn--line" href="tel:+34675161314">675 16 13 14</a>
-        <a class="btn btn--line js-wa" href="https://wa.me/34675161314" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn--line" href="tel:+34675161314" data-track="call_click">675 16 13 14</a>
+        <a class="btn btn--line js-wa" href="https://wa.me/34675161314" data-track="whatsapp_click" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
       <h3 data-i18n="visit.hours"></h3>
       <p class="js-open visit__open"></p>
@@ -164,9 +168,12 @@
     <h2 data-i18n="end.title"></h2>
     <p data-i18n="end.sub"></p>
     <p class="badge" data-i18n="cta.appt"></p>
-    <a class="btn btn--wa js-wa" href="https://wa.me/34675161314" target="_blank" rel="noopener noreferrer">
-      <svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i18n="cta.book"></span>
-    </a>
+    <div class="closing__cta">
+      <a class="btn btn--wa js-wa" href="https://wa.me/34675161314" data-track="whatsapp_click" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i18n="cta.book"></span>
+      </a>
+      <a class="btn btn--ghost" href="https://booksy.com/es-es/160030_nude-beauty-studio_cuidado-de-la-piel_48863_barcelona" target="_blank" rel="noopener" data-track="booking_click" data-i18n="cta.online"></a>
+    </div>
   </section>
 </main>
 
@@ -174,8 +181,8 @@
   <a class="foot__logo" href="#top" aria-label="Nude Beauty Studio">
     <svg viewBox="0 0 1127 420" role="img" aria-hidden="true"><use href="#nude-logo"/></svg>
   </a>
-  <p>Carrer de la Diputació, 238 · 5º 6ª · 08007 Barcelona</p>
-  <p><a href="tel:+34675161314">675 16 13 14</a> · <a class="js-wa" href="https://wa.me/34675161314" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://www.instagram.com/nude.beautybcn" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+  <p>Carrer de la Diputació, 238, 5º 6ª, 08007 Barcelona</p>
+  <p><a href="tel:+34675161314" data-track="call_click">675 16 13 14</a> · <a class="js-wa" href="https://wa.me/34675161314" data-track="whatsapp_click" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://www.instagram.com/nude.beautybcn" target="_blank" rel="noopener noreferrer">Instagram</a></p>
   <p class="foot__legal"><a href="{{legal}}" data-i18n="foot.legal"></a> · <a href="{{privacy}}" data-i18n="foot.privacy"></a></p>
   <p class="foot__small">© <span id="year"></span> Nude Beauty Studio · Barcelona · Estd 2025</p>
   <p class="foot__small foot__credit"><a href="https://yehor-webs.vercel.app/" target="_blank" rel="noopener noreferrer">Yehor Webs</a></p>
@@ -184,17 +191,18 @@
 <!-- Sticky booking bar (mobile-first) -->
 <div class="dock" id="dock">
   <div class="dock__sum" id="dock-sum"></div>
-  <a class="btn btn--wa js-wa" href="https://wa.me/34675161314" target="_blank" rel="noopener noreferrer">
+  <a class="btn btn--wa js-wa" href="https://wa.me/34675161314" data-track="whatsapp_click" target="_blank" rel="noopener noreferrer">
     <svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span id="dock-label"></span>
   </a>
 </div>
 
 <dialog class="lightbox" id="lightbox">
   <button type="button" class="lightbox__x" aria-label="{{t:close}}">×</button>
-  <img alt="">
+  <img alt="{{t:lightbox.alt}}">
 </dialog>
 
 <script src="/js/content.js" defer></script>
 <script src="/js/site.js" defer></script>
+<script src="/js/track.js" defer></script>
 </body>
 </html>
