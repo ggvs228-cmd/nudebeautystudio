@@ -130,12 +130,18 @@ const NUDE = (() => {
       ] },
     { id: 'maquillaje',
       n: { es: 'Maquillaje', ca: 'Maquillatge', en: 'Make-up' },
-      h: { es: 'Maquillaje social', ca: 'Maquillatge social', en: 'Occasion make-up' },
-      intro: { es: 'Maquillaje profesional para eventos: bodas, cenas, fiestas o sesiones de fotos. Al reservar, cuéntanos la fecha y el estilo que buscas.',
-               ca: 'Maquillatge professional per a esdeveniments: casaments, sopars, festes o sessions de fotos. En reservar, explica\'ns la data i l\'estil que busques.',
-               en: 'Professional make-up for events: weddings, dinners, parties or photo shoots. When you book, tell us the date and the look you have in mind.' },
+      h: { es: 'Maquillaje social y clases de automaquillaje', ca: 'Maquillatge social i classes d’automaquillatge', en: 'Occasion make-up and self make-up classes' },
+      intro: { es: 'Maquillaje profesional para eventos: bodas, cenas, fiestas o sesiones de fotos. Y clases individuales con una maquilladora profesional para aprender a maquillarte tú, adaptadas a tus facciones, tu tipo de piel y tu estilo. Al reservar, cuéntanos la fecha y lo que buscas.',
+               ca: 'Maquillatge professional per a esdeveniments: casaments, sopars, festes o sessions de fotos. I classes individuals amb una maquilladora professional per aprendre a maquillar-te tu, adaptades a les teves faccions, el teu tipus de pell i el teu estil. En reservar, explica’ns la data i el que busques.',
+               en: 'Professional make-up for events: weddings, dinners, parties or photo shoots. Plus one-to-one classes with a professional make-up artist to learn to do your own make-up, adapted to your features, skin type and style. When you book, tell us the date and what you are after.' },
       items: [
         { id: 'social', p: 80, n: { es: 'Maquillaje social', ca: 'Maquillatge social', en: 'Occasion make-up' } },
+        { id: 'automaquillaje', p: 120, pack: 200,
+          o1: { es: '1 clase', ca: '1 classe', en: '1 class' }, o4: { es: '2 clases', ca: '2 classes', en: '2 classes' },
+          n: { es: 'Clase de automaquillaje personalizada', ca: 'Classe d’automaquillatge personalitzada', en: 'Personal self make-up class' },
+          d: { es: 'Individual. 1 clase: maquillaje de día o de noche, a elegir. 2 clases: una de día y otra de noche, las dos adaptadas a ti.',
+               ca: 'Individual. 1 classe: maquillatge de dia o de nit, a triar. 2 classes: una de dia i una altra de nit, totes dues adaptades a tu.',
+               en: 'One-to-one. 1 class: day or evening make-up, your choice. 2 classes: one day and one evening, both tailored to you.' } },
       ] },
     { id: 'corporal',
       n: { es: 'Corporal', ca: 'Corporal', en: 'Body' },
@@ -364,6 +370,10 @@ const NUDE = (() => {
       a: { es: 'Efectivo, tarjeta de débito y de crédito (Visa y Mastercard) y pago con el móvil sin contacto. No aceptamos cheques.',
            ca: 'Efectiu, targeta de dèbit i de crèdit (Visa i Mastercard) i pagament amb el mòbil sense contacte. No acceptem xecs.',
            en: 'Cash, debit and credit cards (Visa and Mastercard) and contactless mobile payments. We do not accept cheques.' } },
+    { q: { es: '¿Qué se aprende en la clase de automaquillaje?', ca: 'Què s’aprèn a la classe d’automaquillatge?', en: 'What do I learn in the self make-up class?' },
+      a: { es: 'A preparar la piel, elegir productos para tu tipo de piel, aplicar base y correctores, iluminar, contornear y poner rubor, maquillar ojos y labios, y trucos profesionales. Trabajamos un maquillaje de día, natural y luminoso, y uno de noche, más sofisticado e intenso. Sirve para el día a día, una cena, una cita o una celebración.',
+           ca: 'A preparar la pell, triar productes per al teu tipus de pell, aplicar base i correctors, il·luminar, contornejar i posar coloret, maquillar ulls i llavis, i trucs professionals. Treballem un maquillatge de dia, natural i lluminós, i un de nit, més sofisticat i intens. Serveix per al dia a dia, un sopar, una cita o una celebració.',
+           en: 'Skin prep, choosing products for your skin type, applying foundation and concealer, highlighting, contouring and blush, eye and lip make-up, and professional tricks. We cover a natural, glowing day look and a more sophisticated, intense evening look. Useful for everyday, a dinner, a date or a celebration.' } },
   ];
 
   return { WA, LANGS, PHOTOS, GALLERY, PROMO, MENU, T, HOURS, SEO, FAQ };
