@@ -25,7 +25,7 @@ const NUDE = (() => {
     mapa: { src: '/img/mapa.webp', w: 876, h: 583,
       alt: { es: 'Mapa: Nude Beauty Studio en Carrer de la Diputació, 238, junto a Rambla de Catalunya', ca: 'Mapa: Nude Beauty Studio al Carrer de la Diputació, 238, al costat de la Rambla de Catalunya', en: 'Map: Nude Beauty Studio at Carrer de la Diputació, 238, next to Rambla de Catalunya' } },
   };
-  const GALLERY = ['manicura', 'tocador', 'cabina', 'presoterapia', 'espera', 'pasillo'];
+  const GALLERY = ['tocador', 'cabina', 'presoterapia', 'espera', 'pasillo'];
 
   /* ------------------------------------------------------------------
      Service menu. p = price in €, from = "desde", ask = price on request.
