@@ -238,6 +238,19 @@ section > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
 .promo__timer b { font: 400 1.9rem/1 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink); }
 .promo__timer small { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .promo__cta { width: 100%; max-width: 340px; }
+.promo__list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+.promo__row {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px 14px; align-items: center;
+  padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream);
+}
+.promo__row h3 { font: 400 1.4rem/1.1 var(--serif); color: var(--ink); margin: 0 0 4px; }
+.promo__row p { margin: 0; color: var(--muted); font-size: .92rem; }
+.promo__row .promo__price { margin: 0; flex-direction: column; align-items: flex-end; gap: 2px; }
+.promo__row .promo__price s { font-size: 1rem; }
+.promo__row .promo__price strong { font-size: 2.1rem; }
+.promo__row .promo__cta { grid-column: 1 / -1; max-width: none; }
+.promo__list + .promo__label { margin-top: 22px; }
+.promo__timer:last-child { margin-bottom: 4px; }
 .item--promo .item__btn { border-color: var(--taupe); }
 .item__price s { color: var(--muted); font-weight: 400; margin-right: 4px; }
 

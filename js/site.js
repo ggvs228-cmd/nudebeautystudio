@@ -8,7 +8,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const picked = new Set();
   const four = new Set();   // services booked as a pack of 4
-  const allItems = new Map([NUDE.PROMO, ...MENU.flatMap(c => c.items)].map(i => [i.id, i]));
+  const allItems = new Map([...NUDE.PROMO.items, ...MENU.flatMap(c => c.items)].map(i => [i.id, i]));
 
   const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   const num = n => (n % 1 ? n.toFixed(2) : String(n)).replace('.', lang === 'en' ? '.' : ',');
@@ -119,7 +119,7 @@
   });
   lightbox.addEventListener('click', e => { if (e.target.tagName !== 'IMG') lightbox.close(); });
 
-  // Offer countdown; when it reaches zero the offer disappears from the page
+  // Offers countdown; when it reaches zero the offers disappear from the page
   const promo = $('#oferta');
   if (promo) {
     const end = Date.parse(promo.dataset.ends);
@@ -127,7 +127,7 @@
       let left = Math.max(0, Math.floor((end - Date.now()) / 1000));
       if (!left) {
         $$('.js-promo').forEach(el => el.remove());
-        picked.delete(NUDE.PROMO.id); renderDock();
+        NUDE.PROMO.items.forEach(i => picked.delete(i.id)); renderDock();
         return clearInterval(timer);
       }
       [86400, 3600, 60, 1].forEach((n, k) => {

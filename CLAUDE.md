@@ -8,7 +8,7 @@ No framework, no dependencies. Cloudflare Workers static assets deploys `main` o
 | Task | File |
 |---|---|
 | Services, prices, categories, combos | `js/content.js` → `MENU` (category: `id, n, h, intro, items`) |
-| Running offer (countdown card) | `js/content.js` → `PROMO` (`cat`, `p`, `was`, `off`, `ends`); hides itself after `ends`, rebuild to remove it from the HTML |
+| Running offers (one card, one row each, shared countdown) | `js/content.js` → `PROMO` (`ends`, `badge`, `kicker`, `title`, `desc`, `items[]` with `id, cat, p, was, n, d`); they hide themselves after `ends`, rebuild to remove them from the HTML |
 | Any UI text, WhatsApp messages, rating text | `js/content.js` → `T.es / T.ca / T.en` (keys used as `data-i18n="key"` or `{{t:key}}`) |
 | FAQ (also FAQPage JSON-LD) | `js/content.js` → `FAQ` (`a: null` = not published) |
 | Page titles / meta descriptions | `js/content.js` → `SEO` |

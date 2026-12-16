@@ -36,15 +36,28 @@ const NUDE = (() => {
     d: { es: 'Tratamiento hidratante de labios con ácido hialurónico, de aplicación tópica.', ca: 'Tractament hidratant de llavis amb àcid hialurònic, d’aplicació tòpica.', en: 'Hydrating lip treatment with hyaluronic acid, applied topically.' } };
 
   /* ------------------------------------------------------------------
-     Limited offer. Shown (card under the hero + first item in its category) until `ends`,
-     then it hides itself. was = regular price, p = offer price.
+     Limited offers. Shown (card under the hero + each one first in its category) until `ends`,
+     then they hide themselves. was = regular price, p = offer price, cat = menu category.
   ------------------------------------------------------------------ */
-  const PROMO = { id: 'pack-glow', cat: 'faciales', p: 76, was: 95, off: 20,
-    ends: '2026-11-30T23:59:59+01:00',
-    n: { es: 'Pack Glow up', ca: 'Pack Glow up', en: 'Glow up pack' },
-    d: { es: 'Limpieza facial profunda + uñas kapping gel.',
-         ca: 'Neteja facial profunda + ungles kapping gel.',
-         en: 'Deep facial cleanse + kapping gel nails.' } };
+  const PROMO = {
+    ends: '2026-12-23T23:59:59+01:00',
+    badge: { es: 'Navidad', ca: 'Nadal', en: 'Christmas' },
+    kicker: { es: 'Del 16 al 23 de diciembre', ca: 'Del 16 al 23 de desembre', en: '16 to 23 December' },
+    title: { es: 'Llega radiante a Navidad', ca: 'Arriba radiant a Nadal', en: 'Glow into Christmas' },
+    desc: { es: 'Tres promos para mimarte antes de las fiestas. Sujetas a disponibilidad.',
+            ca: 'Tres promos per cuidar-te abans de les festes. Subjectes a disponibilitat.',
+            en: 'Three offers to treat yourself before the holidays. Subject to availability.' },
+    items: [
+      { id: 'xmas-look', cat: 'mirada', p: 60, was: 90,
+        n: { es: 'Christmas Look', ca: 'Christmas Look', en: 'Christmas Look' },
+        d: { es: 'Lifting y tinte de pestañas + laminado y perfilado de cejas.', ca: 'Lifting i tint de pestanyes + laminat i perfilat de celles.', en: 'Lash lift and tint + brow lamination and shaping.' } },
+      { id: 'xmas-glow', cat: 'faciales', p: 70, was: 100,
+        n: { es: 'Christmas Glow', ca: 'Christmas Glow', en: 'Christmas Glow' },
+        d: { es: 'Limpieza facial profunda + Hidralips.', ca: 'Neteja facial profunda + Hidralips.', en: 'Deep facial cleanse + Hidralips.' } },
+      { id: 'xmas-eyes', cat: 'mirada', p: 50, was: 60,
+        n: { es: 'Christmas Eyes', ca: 'Christmas Eyes', en: 'Christmas Eyes' },
+        d: { es: 'Lifting y tinte de pestañas + perfilado de cejas.', ca: 'Lifting i tint de pestanyes + perfilat de celles.', en: 'Lash lift and tint + brow shaping.' } },
+    ] };
 
   const MENU = [
     { id: 'faciales',
@@ -189,7 +202,7 @@ const NUDE = (() => {
   /* ------------------------------------------------------------------ */
   const T = {
     es: {
-      'promo.kicker': 'Oferta hasta el 30 de noviembre', 'promo.ends': 'Termina en', 'promo.cta': 'Reservar el pack', 'promo.units': ['días', 'horas', 'min', 'seg'], 'promo.wa': 'Hola, os escribo desde la web. Quiero reservar el Pack Glow up (76 €).', 'promo.tag': 'Oferta',
+      'promo.ends': 'Terminan en', 'promo.cta': 'Reservar', 'promo.units': ['días', 'horas', 'min', 'seg'], 'promo.wa': 'Hola, os escribo desde la web. Quiero reservar la promo {n} ({p}).', 'promo.tag': 'Oferta',
       'nav.services': 'Servicios', 'nav.studio': 'El estudio', 'nav.reviews': 'Reseñas', 'nav.visit': 'Cómo llegar',
       'rev.score': '4,9', 'faq.kicker': 'Preguntas frecuentes', 'faq.title': 'Antes de venir.', 'nav.label': 'Principal', 'tabs.label': 'Categorías', 'close': 'Cerrar',
       'hero.kicker': 'Eixample · Barcelona',
@@ -231,7 +244,7 @@ const NUDE = (() => {
       waList: 'Hola, os escribo desde la web. Me gustaría reservar en Nude Beauty Studio:', waEnd: '¿Qué disponibilidad tenéis?',
     },
     ca: {
-      'promo.kicker': 'Oferta fins al 30 de novembre', 'promo.ends': 'S’acaba en', 'promo.cta': 'Reservar el pack', 'promo.units': ['dies', 'hores', 'min', 'seg'], 'promo.wa': 'Hola, us escric des de la web. Vull reservar el Pack Glow up (76 €).', 'promo.tag': 'Oferta',
+      'promo.ends': 'S’acaben en', 'promo.cta': 'Reservar', 'promo.units': ['dies', 'hores', 'min', 'seg'], 'promo.wa': 'Hola, us escric des de la web. Vull reservar la promo {n} ({p}).', 'promo.tag': 'Oferta',
       'nav.services': 'Serveis', 'nav.studio': 'L\'estudi', 'nav.reviews': 'Ressenyes', 'nav.visit': 'Com arribar',
       'rev.score': '4,9', 'faq.kicker': 'Preguntes freqüents', 'faq.title': 'Abans de venir.', 'nav.label': 'Principal', 'tabs.label': 'Categories', 'close': 'Tancar',
       'hero.kicker': 'Eixample · Barcelona',
@@ -273,7 +286,7 @@ const NUDE = (() => {
       waList: 'Hola, us escric des de la web. M\'agradaria reservar a Nude Beauty Studio:', waEnd: 'Quina disponibilitat teniu?',
     },
     en: {
-      'promo.kicker': 'Offer until 30 November', 'promo.ends': 'Ends in', 'promo.cta': 'Book the pack', 'promo.units': ['days', 'hrs', 'min', 'sec'], 'promo.wa': 'Hi, I’m writing from your website. I’d like to book the Glow up pack (€76).', 'promo.tag': 'Offer',
+      'promo.ends': 'Ends in', 'promo.cta': 'Book', 'promo.units': ['days', 'hrs', 'min', 'sec'], 'promo.wa': 'Hi, I’m writing from your website. I’d like to book the {n} offer ({p}).', 'promo.tag': 'Offer',
       'nav.services': 'Services', 'nav.studio': 'The studio', 'nav.reviews': 'Reviews', 'nav.visit': 'Find us',
       'rev.score': '4.9', 'faq.kicker': 'Questions', 'faq.title': 'Before you come.', 'nav.label': 'Main', 'tabs.label': 'Categories', 'close': 'Close',
       'hero.kicker': 'Eixample · Barcelona',

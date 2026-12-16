@@ -21,6 +21,7 @@ const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m %
 const num = (n, l) => (n % 1 ? n.toFixed(2) : String(n)).replace('.', l === 'en' ? '.' : ',');
 const euro = (n, l) => (l === 'en' ? '€' + num(n, l) : num(n, l) + ' €');
 const promoOn = Date.now() < Date.parse(PROMO.ends);
+const promosIn = cat => (promoOn ? PROMO.items.filter(i => i.cat === cat) : []);
 const price = (i, l) => (i.ask ? T[l].ask : (i.from ? T[l].from + ' ' : '') + euro(i.p, l));
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
@@ -62,7 +63,7 @@ function salon(l) {
       itemListElement: MENU.map(c => ({
         '@type': 'OfferCatalog',
         name: c.h[l],
-        itemListElement: (promoOn && c.id === PROMO.cat ? [PROMO, ...c.items] : c.items).filter(i => !i.ask)
+        itemListElement: [...promosIn(c.id), ...c.items].filter(i => !i.ask)
           .flatMap(i => (i.pack ? [i, { ...i, n: { [l]: `${i.n[l]} (${i.o4 ? i.o4[l] : T[l].four})` }, p: i.pack }] : [i]))
           .map(i => ({
           '@type': 'Offer',
@@ -121,21 +122,26 @@ const opts = (i, l) => `
   `<button type="button" class="item__opt" data-id="${i.id}" data-opt="4" aria-pressed="false">${esc(i.o4 ? i.o4[l] : T[l].four)} · ${esc(euro(i.pack, l))}</button></div>`;
 
 // The menu with the running offer added at the top of its category
-const menu = () => MENU.map(c => (promoOn && c.id === PROMO.cat ? { ...c, items: [PROMO, ...c.items] } : c));
+const menu = () => MENU.map(c => ({ ...c, items: [...promosIn(c.id), ...c.items] }));
 
-// Offer card under the hero: crossed-out price, countdown (filled in by js/site.js), WhatsApp button
+// Offers card under the hero: one row per offer (crossed-out price, WhatsApp button), shared countdown (filled in by js/site.js)
 const promoCard = l => !promoOn ? '' : `
   <section class="promo js-promo" id="oferta" data-ends="${PROMO.ends}">
     <div class="promo__card">
-      <p class="promo__badge">−${PROMO.off}%</p>
-      <p class="eyebrow">${esc(T[l]['promo.kicker'])}</p>
-      <h2>${esc(PROMO.n[l])}</h2>
-      <p class="promo__desc">${esc(PROMO.d[l])}</p>
-      <p class="promo__price"><s>${esc(euro(PROMO.was, l))}</s> <strong>${esc(euro(PROMO.p, l))}</strong></p>
+      <p class="promo__badge">${esc(PROMO.badge[l])}</p>
+      <p class="eyebrow">${esc(PROMO.kicker[l])}</p>
+      <h2>${esc(PROMO.title[l])}</h2>
+      <p class="promo__desc">${esc(PROMO.desc[l])}</p>
+      <ul class="promo__list">${PROMO.items.map(i => `
+        <li class="promo__row">
+          <div><h3>${esc(i.n[l])}</h3><p>${esc(i.d[l])}</p></div>
+          <p class="promo__price"><s>${esc(euro(i.was, l))}</s> <strong>${esc(euro(i.p, l))}</strong></p>
+          <a class="btn btn--wa promo__cta" data-track="whatsapp_click" href="https://wa.me/34675161314?text=${encodeURIComponent(T[l]['promo.wa'].replace('{n}', i.n[l]).replace('{p}', euro(i.p, l)))}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span>${esc(T[l]['promo.cta'])}</span></a>
+        </li>`).join('')}
+      </ul>
       <p class="promo__label">${esc(T[l]['promo.ends'])}</p>
       <div class="promo__timer" role="timer">${T[l]['promo.units'].map((u, k) =>
         `<span><b data-u="${k}">00</b><small>${esc(u)}</small></span>`).join('')}</div>
-      <a class="btn btn--wa promo__cta" data-track="whatsapp_click" href="https://wa.me/34675161314?text=${encodeURIComponent(T[l]['promo.wa'])}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span>${esc(T[l]['promo.cta'])}</span></a>
     </div>
   </section>
 `;
